@@ -2,10 +2,6 @@
 
 class Solution(object):
     def lengthOfLongestSubstring(self, s):
-        """
-        :type s: str
-        :rtype: int
-        """
         new_arr = set()
         count = 0
         left = 0
@@ -19,3 +15,32 @@ class Solution(object):
                 new_arr.remove(s[left])
                 left += 1
         return count
+
+'''
+class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        left = max_len =0
+        seen = set()
+        for right in range(len(s)):
+            while s[right] in seen:
+                seen.remove(s[left])
+                left += 1
+            seen.add(s[right]) 
+            max_len = max(max_len, right - left + 1)
+        return max_len
+'''
+
+
+'''
+class Solution(object):
+    def lengthOfLongestSubstring(self, s):
+        d = {}
+        left = 0
+        ans = 0
+        for right in range(len(s)):
+            if s[right] in d and d[s[right]] >= left:
+                left =d[s[right]]+1
+            d[s[right]] = right
+            ans = max(ans, right - left + 1)
+        return ans 
+'''
