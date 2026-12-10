@@ -1,4 +1,4 @@
-# LeetCode 2235 - Add Twp Integers
+# LeetCode 2235 - Add Two Integers
 
 class Solution(object):
     def sum(self, num1, num2):
