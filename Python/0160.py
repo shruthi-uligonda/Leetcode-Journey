@@ -13,6 +13,6 @@ class Solution(object):
         PointerA = headA
         PointerB = headB
         while PointerA != PointerB:
-            PointerA = PointerA.next if PointerA else headB
-            PointerB = PointerB.next if PointerB else headA
+            PointerA = PointerA.next if PointerA else headB   # If List A as not elements then move to List B
+            PointerB = PointerB.next if PointerB else headA   # Vice Versa
         return PointerA
